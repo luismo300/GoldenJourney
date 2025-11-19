@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://cp4bp4fbiq4pu"]
+
+[ext_resource type="Script" uid="uid://dx1mqr5q0y53b" path="res://Escena/Musica/musica.gd" id="1_d4sal"]
+
+[node name="bocina" type="AudioStreamPlayer2D"]
+process_mode = 3
+bus = &"menu_fondo"
+script = ExtResource("1_d4sal")
+
+[node name="efectos" type="AudioStreamPlayer" parent="."]
+bus = &"efecto"
+
+[node name="bgm" type="AudioStreamPlayer" parent="."]
+
+[node name="lose" type="AudioStreamPlayer" parent="."]
+
+[node name="moneda" type="AudioStreamPlayer" parent="."]
+
+[node name="caminar" type="AudioStreamPlayer" parent="."]
+
+[node name="saltar" type="AudioStreamPlayer" parent="."]
+
+[connection signal="ready" from="." to="." method="_on_ready"]

@@ -1,0 +1,84 @@
+[gd_scene load_steps=15 format=3 uid="uid://c5tyuop0ocjac"]
+
+[ext_resource type="Texture2D" uid="uid://bh47c8xrwy24q" path="res://inferno/Details/trap2.png" id="2_0irnh"]
+[ext_resource type="Texture2D" uid="uid://dppaculaxej25" path="res://inferno/Details/trap3.png" id="3_nyw33"]
+[ext_resource type="Texture2D" uid="uid://c22sa3oa62e1r" path="res://inferno/Details/trap4.png" id="4_f2yy4"]
+[ext_resource type="Texture2D" uid="uid://bj4rcnt5fo8ha" path="res://inferno/Details/trap5.png" id="5_6hopj"]
+[ext_resource type="Script" uid="uid://dtsuk2yb6ftlk" path="res://Escena/juego/obstaculo/trap_rocas.gd" id="6_hql6y"]
+[ext_resource type="Texture2D" uid="uid://djj3wdqjn7y8l" path="res://inferno/Details/trap6.png" id="6_x2bpg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6rb81"]
+size = Vector2(94, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji8mh"]
+atlas = ExtResource("2_0irnh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_050o2"]
+atlas = ExtResource("3_nyw33")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0nia"]
+atlas = ExtResource("4_f2yy4")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0j034"]
+atlas = ExtResource("5_6hopj")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgvb8"]
+atlas = ExtResource("6_x2bpg")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jectv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji8mh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_050o2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0nia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0j034")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgvb8")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"activar",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hql6y"]
+size = Vector2(85, 61)
+
+[node name="trap_rocas" type="Node2D"]
+script = ExtResource("6_hql6y")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+position = Vector2(31, 32.5)
+shape = SubResource("RectangleShape2D_6rb81")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+position = Vector2(32, 32)
+sprite_frames = SubResource("SpriteFrames_jectv")
+animation = &"activar"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="piso" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(31.5, 32.5)
+shape = SubResource("RectangleShape2D_hql6y")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

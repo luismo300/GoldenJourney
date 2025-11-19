@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3 uid="uid://dbyil184tjfv5"]
+
+[ext_resource type="Script" uid="uid://cuqjid2oxe1a3" path="res://Escena/juego/enemigo/enemigo.gd" id="1_ajhfo"]
+[ext_resource type="Texture2D" uid="uid://cko18o470o6b8" path="res://Rocky Roads/Enemies/frog.png" id="2_ajhfo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yli2b"]
+atlas = ExtResource("2_ajhfo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nq7c"]
+atlas = ExtResource("2_ajhfo")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qeevl"]
+atlas = ExtResource("2_ajhfo")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqe4m"]
+atlas = ExtResource("2_ajhfo")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y1dt5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yli2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nq7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qeevl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqe4m")
+}],
+"loop": true,
+"name": &"mover",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_au0nh"]
+size = Vector2(27, 19)
+
+[node name="frog" type="Area2D"]
+script = ExtResource("1_ajhfo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-3.25, -4.9999995)
+scale = Vector2(1.4531251, 1.3125)
+sprite_frames = SubResource("SpriteFrames_y1dt5")
+animation = &"mover"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, 8.5)
+shape = SubResource("RectangleShape2D_au0nh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

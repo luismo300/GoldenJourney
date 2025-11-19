@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7jivjio3lsbi"
+path="res://.godot/imported/Música De Fondo Emotiva y Dramática  Música Instrumental - copia.mp3-04b24f9e952abcde535bc6648f7a3b02.mp3str"
+
+[deps]
+
+source_file="res://music/Música De Fondo Emotiva y Dramática  Música Instrumental - copia.mp3"
+dest_files=["res://.godot/imported/Música De Fondo Emotiva y Dramática  Música Instrumental - copia.mp3-04b24f9e952abcde535bc6648f7a3b02.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

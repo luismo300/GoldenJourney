@@ -1,0 +1,175 @@
+[gd_scene load_steps=34 format=3 uid="uid://b2qxtwn7a3abs"]
+
+[ext_resource type="Texture2D" uid="uid://0n4p2jsu5jfe" path="res://inferno/Items/000_0020_speed16.png" id="2_tof0q"]
+[ext_resource type="Texture2D" uid="uid://rd46ls15hsn" path="res://inferno/Items/000_0021_speed15.png" id="3_waal3"]
+[ext_resource type="Texture2D" uid="uid://7gcp2oohp0me" path="res://inferno/Items/000_0023_speed13.png" id="4_s2x2c"]
+[ext_resource type="Texture2D" uid="uid://d02ansogm2hd" path="res://inferno/Items/000_0024_speed12.png" id="5_0h2w4"]
+[ext_resource type="Texture2D" uid="uid://mp3xcbk882g0" path="res://inferno/Items/000_0025_speed11.png" id="6_75f0k"]
+[ext_resource type="Texture2D" uid="uid://brhcn6e45vknl" path="res://inferno/Items/000_0026_speed10.png" id="7_1ipxy"]
+[ext_resource type="Texture2D" uid="uid://dv4efl5s00hp6" path="res://inferno/Items/000_0027_speed9.png" id="8_ppx2r"]
+[ext_resource type="Texture2D" uid="uid://cl8u1nb7lxp6u" path="res://inferno/Items/000_0028_speed8.png" id="9_k5705"]
+[ext_resource type="Texture2D" uid="uid://bm3werouy3dbp" path="res://inferno/Items/000_0029_speed7.png" id="10_alo8c"]
+[ext_resource type="Texture2D" uid="uid://cumrg5dxgo1d" path="res://inferno/Items/000_0030_speed6.png" id="11_b38n2"]
+[ext_resource type="Texture2D" uid="uid://ujx20tkgqdbk" path="res://inferno/Items/000_0031_speed5.png" id="12_rn64j"]
+[ext_resource type="Texture2D" uid="uid://ddmpvn2d3ldys" path="res://inferno/Items/000_0032_speed4.png" id="13_6f3km"]
+[ext_resource type="Texture2D" uid="uid://coll7sgt65rv4" path="res://inferno/Items/000_0033_speed3.png" id="14_610t0"]
+[ext_resource type="Texture2D" uid="uid://w1qjwlqktnoj" path="res://inferno/Items/000_0034_speed2.png" id="15_eg5ju"]
+[ext_resource type="Texture2D" uid="uid://dta6xhwotg8d" path="res://inferno/Items/000_0035_speed1.png" id="16_sncq8"]
+
+[sub_resource type="GDScript" id="GDScript_w4s2h"]
+script/source = "extends Node2D
+
+@onready var audio_player := $AudioStreamPlayer2D
+
+@export var fuerza_correr_extra: float = 600.0  # ajusta según tu gravedad
+func _on_ready() -> void:
+	$Area2D/AnimatedSprite2D.play(\"mover\")
+	audio_player.stream = load(\"res://music/efecto_moneda.mp3\")
+
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"Player\"):
+		if audio_player.stream:
+			audio_player.play()
+
+		# Empuja directamente hacia la derecha si no tiene add_run_boost
+		if body.has_method(\"add_run_boost\"):
+			body.add_run_boost(fuerza_correr_extra)
+		else:
+			body.velocity.x = fuerza_correr_extra
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i771j"]
+atlas = ExtResource("2_tof0q")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4d8l"]
+atlas = ExtResource("3_waal3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hnq3"]
+atlas = ExtResource("4_s2x2c")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfno3"]
+atlas = ExtResource("5_0h2w4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy607"]
+atlas = ExtResource("6_75f0k")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyftw"]
+atlas = ExtResource("7_1ipxy")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0hf2"]
+atlas = ExtResource("8_ppx2r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmwaw"]
+atlas = ExtResource("9_k5705")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyyv7"]
+atlas = ExtResource("10_alo8c")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1w40a"]
+atlas = ExtResource("11_b38n2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myt3q"]
+atlas = ExtResource("12_rn64j")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0lui"]
+atlas = ExtResource("13_6f3km")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtds2"]
+atlas = ExtResource("14_610t0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j447a"]
+atlas = ExtResource("15_eg5ju")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knhp1"]
+atlas = ExtResource("16_sncq8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b8a6y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i771j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4d8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hnq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfno3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy607")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyftw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0hf2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmwaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyyv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1w40a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myt3q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0lui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtds2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j447a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knhp1")
+}],
+"loop": true,
+"name": &"mover",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hi06c"]
+radius = 15.0
+
+[node name="object_correr" type="Node2D"]
+script = SubResource("GDScript_w4s2h")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+sprite_frames = SubResource("SpriteFrames_b8a6y")
+animation = &"mover"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_hi06c")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="ready" from="Area2D/AnimatedSprite2D" to="." method="_on_animated_sprite_2d_ready"]

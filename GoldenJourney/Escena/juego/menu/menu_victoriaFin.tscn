@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://75p8eir16b7p"]
+
+[ext_resource type="Script" uid="uid://b4gn81ajawkpg" path="res://Escena/juego/menu/menu_victoria_fin.gd" id="1_vgqmn"]
+[ext_resource type="Texture2D" uid="uid://bh4xhyb3u7iri" path="res://font/-Nivel-completado-6-11-2025.png" id="2_vgqmn"]
+[ext_resource type="FontFile" uid="uid://ec4sam1ivx75" path="res://font/PressStart2P-Regular.ttf" id="3_kkovu"]
+
+[sub_resource type="Theme" id="Theme_16207"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ulsyn"]
+bg_color = Color(0, 0, 0, 0.49019608)
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+
+[node name="menu_victoriaFin" type="CanvasLayer"]
+script = ExtResource("1_vgqmn")
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1153.0
+offset_bottom = 733.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -65.0
+offset_right = 225.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="NivelCompletado6112025" type="Sprite2D" parent="Panel/VBoxContainer"]
+texture_filter = 1
+position = Vector2(221.5, -63.5)
+texture = ExtResource("2_vgqmn")
+
+[node name="MENU_EXIT" type="Button" parent="Panel/VBoxContainer" groups=["translatable"]]
+layout_mode = 2
+theme = SubResource("Theme_16207")
+theme_override_fonts/font = ExtResource("3_kkovu")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ulsyn")
+text = "INICIO"
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="pressed" from="Panel/VBoxContainer/MENU_EXIT" to="." method="_on_menu_exit_pressed"]

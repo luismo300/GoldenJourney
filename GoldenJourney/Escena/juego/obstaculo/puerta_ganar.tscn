@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3 uid="uid://bxgm6dhtmhoko"]
+
+[ext_resource type="Script" uid="uid://d0mobo5ad225g" path="res://Escena/juego/obstaculo/puerta_ganar.gd" id="1_oyy6b"]
+[ext_resource type="Texture2D" uid="uid://f57btgjibnv1" path="res://Rocky Roads/kindpng_4465833.png" id="2_pe83p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttqmq"]
+atlas = ExtResource("2_pe83p")
+region = Rect2(532, 0, 266, 335)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf8xv"]
+atlas = ExtResource("2_pe83p")
+region = Rect2(798, 0, 266, 335)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71i4f"]
+atlas = ExtResource("2_pe83p")
+region = Rect2(1064, 0, 266, 335)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7rta"]
+atlas = ExtResource("2_pe83p")
+region = Rect2(1330, 0, 266, 335)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snujc"]
+atlas = ExtResource("2_pe83p")
+region = Rect2(0, 0, 266, 335)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc6fv"]
+atlas = ExtResource("2_pe83p")
+region = Rect2(266, 0, 266, 335)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jst7k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttqmq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf8xv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71i4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7rta")
+}],
+"loop": true,
+"name": &"anim_open",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snujc")
+}],
+"loop": true,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fc6fv")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jypnb"]
+size = Vector2(85.25, 91.25)
+
+[node name="puerta_ganar" type="Area2D"]
+script = ExtResource("1_oyy6b")
+
+[node name="Door" type="AnimatedSprite2D" parent="."]
+position = Vector2(36.5, -40.75)
+scale = Vector2(0.462406, 0.419403)
+sprite_frames = SubResource("SpriteFrames_jst7k")
+animation = &"close"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(38.499996, -19.000008)
+shape = SubResource("RectangleShape2D_jypnb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="ready" from="." to="." method="_on_ready"]

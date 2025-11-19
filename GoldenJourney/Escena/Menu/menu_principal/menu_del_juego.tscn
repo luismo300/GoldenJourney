@@ -1,0 +1,134 @@
+[gd_scene load_steps=11 format=3 uid="uid://du3bi5j0r6xl"]
+
+[ext_resource type="Script" uid="uid://birnqg4ji4dic" path="res://Escena/Menu/menu_principal/menu.gd" id="1_tua05"]
+[ext_resource type="Texture2D" uid="uid://dyggey4gw0e2f" path="res://imagen/fondo-de-ciudad-de-arte-de-p�xeles-con-edificios_-construcciones_-puente-y-cielo-nublado-para-juego-.png" id="2_h1he5"]
+[ext_resource type="Texture2D" uid="uid://b7j0bqlupif1q" path="res://font/Golden-Journey-27-10-2025.png" id="4_1hq4b"]
+[ext_resource type="FontFile" uid="uid://ec4sam1ivx75" path="res://font/PressStart2P-Regular.ttf" id="4_sehym"]
+
+[sub_resource type="Theme" id="Theme_0ttjr"]
+
+[sub_resource type="Theme" id="Theme_u0tbs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tua05"]
+bg_color = Color(0, 0, 0, 0.49019608)
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uqil8"]
+bg_color = Color(0, 0, 0, 0.49019608)
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1he5"]
+bg_color = Color(0, 0, 0, 0.49019608)
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="GDScript" id="GDScript_1hq4b"]
+script/source = "extends HBoxContainer
+"
+
+[node name="Menu del juego" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tua05")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6955032, 0.6955031, 0.6955031, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="fondo" type="Sprite2D" parent="TextureRect"]
+position = Vector2(577.75, 324.75)
+scale = Vector2(1.5734694, 1.9070797)
+texture = ExtResource("2_h1he5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -105.0
+offset_right = 200.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_0ttjr")
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="MENU_START" type="Button" parent="VBoxContainer" groups=["translatable"]]
+layout_mode = 2
+theme = SubResource("Theme_u0tbs")
+theme_override_fonts/font = ExtResource("4_sehym")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_tua05")
+text = "Jugar"
+
+[node name="MENU_OPTION" type="Button" parent="VBoxContainer" groups=["translatable"]]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_sehym")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_uqil8")
+text = "Opciones"
+
+[node name="MENU_EXIT" type="Button" parent="VBoxContainer" groups=["translatable"]]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_sehym")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_h1he5")
+text = "Salida"
+
+[node name="GoldenJourney" type="Sprite2D" parent="VBoxContainer"]
+position = Vector2(203.00002, -105)
+scale = Vector2(0.48193362, 0.4032847)
+texture = ExtResource("4_1hq4b")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 16.0
+offset_right = 323.0
+offset_bottom = 69.0
+script = SubResource("GDScript_1hq4b")
+
+[node name="OPCION_LENGUAJE" type="OptionButton" parent="HBoxContainer" groups=["translatable"]]
+layout_mode = 2
+
+[node name="LANGUAJE_LABEL" type="Label" parent="HBoxContainer" groups=["translatable"]]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_sehym")
+theme_override_font_sizes/font_size = 25
+text = "Idioma
+"
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="mouse_entered" from="VBoxContainer/MENU_START" to="." method="_on_jugar_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/MENU_START" to="." method="_on_button_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/MENU_OPTION" to="." method="_on_opciones_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/MENU_OPTION" to="." method="_on_button_2_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/MENU_EXIT" to="." method="_on_salida_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/MENU_EXIT" to="." method="_on_salida_pressed"]
+[connection signal="pressed" from="VBoxContainer/MENU_EXIT" to="." method="_on_button_3_pressed"]

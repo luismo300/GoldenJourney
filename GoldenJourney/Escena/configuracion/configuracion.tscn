@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://beh6ymmb12jm1"]
+
+[ext_resource type="Script" uid="uid://b8hr0tm84v24a" path="res://Escena/configuracion/translate.gd" id="1_3w2xy"]
+
+[node name="Configuracion" type="Node2D"]
+script = ExtResource("1_3w2xy")
+
+[connection signal="ready" from="." to="." method="_on_ready"]

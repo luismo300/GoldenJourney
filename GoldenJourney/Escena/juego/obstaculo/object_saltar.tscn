@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://bmqhsp25cmrr"]
+
+[ext_resource type="Script" uid="uid://c18by3t7yknwm" path="res://Escena/juego/obstaculo/object_saltar.gd" id="1_3quwy"]
+[ext_resource type="Texture2D" uid="uid://cfp13jrke0wd8" path="res://Rocky Roads/Objects/bounce pad.png" id="2_gvfrd"]
+[ext_resource type="AudioStream" uid="uid://cbqcms3m7svj4" path="res://music/efecto_saltar.mp3" id="3_000rr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmhmy"]
+size = Vector2(26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwtow"]
+atlas = ExtResource("2_gvfrd")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmso6"]
+atlas = ExtResource("2_gvfrd")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvmdr"]
+atlas = ExtResource("2_gvfrd")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxwtl"]
+atlas = ExtResource("2_gvfrd")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmcpn"]
+atlas = ExtResource("2_gvfrd")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0e4ju"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwtow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmso6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvmdr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxwtl")
+}],
+"loop": false,
+"name": &"activar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmcpn")
+}],
+"loop": true,
+"name": &"reposo",
+"speed": 5.0
+}]
+
+[node name="trap_saltar" type="Node2D"]
+script = ExtResource("1_3quwy")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(2, 20)
+shape = SubResource("RectangleShape2D_rmhmy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+texture_filter = 1
+position = Vector2(1.9999989, 1.000001)
+scale = Vector2(1.6249999, 1.6875001)
+sprite_frames = SubResource("SpriteFrames_0e4ju")
+animation = &"reposo"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Area2D"]
+stream = ExtResource("3_000rr")
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

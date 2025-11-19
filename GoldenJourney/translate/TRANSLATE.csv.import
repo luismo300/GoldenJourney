@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://3anx56sb6e1c"
+
+[deps]
+
+files=["res://translate/TRANSLATE.es.translation", "res://translate/TRANSLATE.en.translation", "res://translate/TRANSLATE.fr.translation", "res://translate/TRANSLATE.de.translation", "res://translate/TRANSLATE.id.translation"]
+
+source_file="res://translate/TRANSLATE.csv"
+dest_files=["res://translate/TRANSLATE.es.translation", "res://translate/TRANSLATE.en.translation", "res://translate/TRANSLATE.fr.translation", "res://translate/TRANSLATE.de.translation", "res://translate/TRANSLATE.id.translation"]
+
+[params]
+
+compress=true
+delimiter=0

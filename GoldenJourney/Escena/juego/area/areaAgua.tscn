@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2fe5ohgua1gh"]
+
+[ext_resource type="Script" uid="uid://duyqj85xvqutp" path="res://Escena/juego/area/areaAgua.gd" id="1_2mug6"]
+[ext_resource type="Texture2D" uid="uid://bjiq01o26sktv" path="res://Rocky Roads/Deco/water_a_8frames.png" id="1_ldk1s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2mug6"]
+size = Vector2(182.5, 65.5)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2mug6"]
+texture = ExtResource("1_ldk1s")
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+0:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+0:0/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_veh4v"]
+sources/0 = SubResource("TileSetAtlasSource_2mug6")
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_2mug6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(176, -13.5)
+shape = SubResource("RectangleShape2D_2mug6")
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_veh4v")
+format = 2
+layer_0/tile_data = PackedInt32Array(-131062, 0, 0, -65526, 0, 1, -131061, 65536, 0, -65525, 65536, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="ready" from="." to="." method="_on_ready"]

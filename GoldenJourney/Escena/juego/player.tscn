@@ -1,0 +1,113 @@
+[gd_scene load_steps=14 format=3 uid="uid://cqsevsxbkp4pu"]
+
+[ext_resource type="Texture2D" uid="uid://s0g475carpq5" path="res://character/Free Charas/$Lanto109.png" id="1_na0y6"]
+[ext_resource type="Script" uid="uid://b6vcmvd4jr2u8" path="res://Escena/juego/player.gd" id="1_q85a2"]
+[ext_resource type="AudioStream" uid="uid://bw44fk8iabykk" path="res://music/leather-movement-38737.mp3" id="2_q85a2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fy18u"]
+atlas = ExtResource("1_na0y6")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pu12"]
+atlas = ExtResource("1_na0y6")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q02ed"]
+atlas = ExtResource("1_na0y6")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q85a2"]
+atlas = ExtResource("1_na0y6")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs2at"]
+atlas = ExtResource("1_na0y6")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6gft"]
+atlas = ExtResource("1_na0y6")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0idv7"]
+atlas = ExtResource("1_na0y6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvcsb"]
+atlas = ExtResource("1_na0y6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a6gft"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fy18u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pu12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q02ed")
+}],
+"loop": true,
+"name": &"caminar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q85a2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rs2at")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6gft")
+}],
+"loop": true,
+"name": &"entrar",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0idv7")
+}],
+"loop": true,
+"name": &"reposo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvcsb")
+}],
+"loop": true,
+"name": &"saltar",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ito41"]
+size = Vector2(38, 40.375)
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_q85a2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Player"]]
+texture_filter = 1
+position = Vector2(36.5, 4.500001)
+scale = Vector2(1.1562499, 1.21875)
+sprite_frames = SubResource("SpriteFrames_a6gft")
+animation = &"reposo"
+speed_scale = 4.8
+flip_h = true
+
+[node name="Camera2D" type="Camera2D" parent="AnimatedSprite2D"]
+zoom = Vector2(3, 3)
+limit_left = -110
+limit_right = 970
+limit_bottom = 175
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Player"]]
+position = Vector2(36, 4.1875)
+shape = SubResource("RectangleShape2D_ito41")
+
+[node name="music_effect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_q85a2")
+bus = &"efecto_player"

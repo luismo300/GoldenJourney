@@ -1,0 +1,178 @@
+[gd_scene load_steps=8 format=3 uid="uid://dx5xbbn025r2c"]
+
+[ext_resource type="Script" uid="uid://cs3tb58w0mfbg" path="res://Escena/juego/menu/control.gd" id="1_62e2m"]
+[ext_resource type="Texture2D" uid="uid://h7n31afrafse" path="res://Rocky Roads/Objects/coin_small_gold.png" id="1_cehue"]
+[ext_resource type="FontFile" uid="uid://ec4sam1ivx75" path="res://font/PressStart2P-Regular.ttf" id="3_qtu10"]
+[ext_resource type="Texture2D" uid="uid://beo8qasfue55r" path="res://Rocky Roads/Objects/heart.png" id="3_skym4"]
+
+[sub_resource type="Theme" id="Theme_62e2m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtu10"]
+bg_color = Color(0.49411765, 0.49411765, 0.49411765, 0.47058824)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee4bf"]
+bg_color = Color(1, 1, 1, 0)
+border_color = Color(0.7204674, 0.72046757, 0.7204671, 1)
+
+[node name="Globalcontrol" type="CanvasLayer" groups=["Control"]]
+process_mode = 3
+script = ExtResource("1_62e2m")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.006076389
+anchor_top = 0.016975308
+anchor_right = 0.16840278
+anchor_bottom = 0.13734563
+offset_bottom = 3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_62e2m")
+theme_override_styles/panel = SubResource("StyleBoxFlat_qtu10")
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Panel"]
+texture_filter = 1
+position = Vector2(41.25, 38)
+scale = Vector2(5.3437505, 4.875)
+texture = ExtResource("1_cehue")
+hframes = 6
+
+[node name="Label2" type="Label" parent="Control/Panel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.40106952
+anchor_top = 0.12820514
+anchor_right = 0.6524064
+anchor_bottom = 0.6666667
+offset_left = 23.0
+offset_top = -1.0
+offset_right = 39.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel2" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.006076389
+anchor_top = 0.16358025
+anchor_right = 0.19791667
+anchor_bottom = 0.28395057
+offset_bottom = 3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_62e2m")
+theme_override_styles/panel = SubResource("StyleBoxFlat_qtu10")
+metadata/_edit_use_anchors_ = true
+
+[node name="Vida1" type="Sprite2D" parent="Control/Panel2"]
+texture_filter = 1
+position = Vector2(41.25, 38)
+scale = Vector2(5.3437505, 4.875)
+texture = ExtResource("3_skym4")
+hframes = 3
+frame = 1
+
+[node name="Vida2" type="Sprite2D" parent="Control/Panel2"]
+texture_filter = 1
+position = Vector2(110, 38)
+scale = Vector2(5.3437505, 4.875)
+texture = ExtResource("3_skym4")
+hframes = 3
+frame = 1
+
+[node name="Vida3" type="Sprite2D" parent="Control/Panel2"]
+texture_filter = 1
+position = Vector2(178, 38)
+scale = Vector2(5.3437505, 4.875)
+texture = ExtResource("3_skym4")
+hframes = 3
+frame = 1
+
+[node name="MENU2_EXIT" type="Button" parent="Control" groups=["translatable"]]
+process_mode = 1
+texture_filter = 1
+layout_mode = 0
+offset_left = 994.0
+offset_top = 19.0
+offset_right = 1122.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_qtu10")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ee4bf")
+text = "Exit"
+
+[node name="Panel3" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0069444445
+anchor_top = 0.86728394
+anchor_right = 0.16927083
+anchor_bottom = 0.9876543
+offset_bottom = 3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_62e2m")
+theme_override_styles/panel = SubResource("StyleBoxFlat_qtu10")
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Panel3"]
+texture_filter = 1
+position = Vector2(85, 37)
+scale = Vector2(5.3437505, 4.875)
+texture = ExtResource("1_cehue")
+hframes = 6
+
+[node name="Label1" type="Label" parent="Control/Panel3"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.037433155
+anchor_top = 0.14102565
+anchor_right = 0.3422461
+anchor_bottom = 1.5897436
+theme_override_font_sizes/font_size = 40
+text = "T
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Control/Panel3"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5080214
+anchor_top = 0.03846155
+anchor_right = 0.7593583
+anchor_bottom = 0.6923077
+offset_left = 23.0
+offset_top = -1.0
+offset_right = 39.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="pressed" from="Control/MENU2_EXIT" to="." method="_on_exit_pressed"]

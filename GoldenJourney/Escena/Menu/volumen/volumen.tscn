@@ -1,0 +1,165 @@
+[gd_scene load_steps=8 format=3 uid="uid://db886w1jau7iy"]
+
+[ext_resource type="Script" uid="uid://dybhpkkkwgbc5" path="res://Escena/Menu/volumen/volumen.gd" id="1_b1fqb"]
+[ext_resource type="Texture2D" uid="uid://dyggey4gw0e2f" path="res://imagen/fondo-de-ciudad-de-arte-de-p�xeles-con-edificios_-construcciones_-puente-y-cielo-nublado-para-juego-.png" id="2_tjysf"]
+[ext_resource type="Texture2D" uid="uid://b7j0bqlupif1q" path="res://font/Golden-Journey-27-10-2025.png" id="3_yjuv1"]
+[ext_resource type="FontFile" uid="uid://ec4sam1ivx75" path="res://font/PressStart2P-Regular.ttf" id="4_iof3a"]
+
+[sub_resource type="Theme" id="Theme_0ttjr"]
+
+[sub_resource type="Theme" id="Theme_b1fqb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1he5"]
+bg_color = Color(0, 0, 0, 0.49019608)
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+
+[node name="volumen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b1fqb")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6955032, 0.6955031, 0.6955031, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="fondo" type="Sprite2D" parent="TextureRect"]
+position = Vector2(577.75, 324.75)
+scale = Vector2(1.5734694, 1.9070797)
+texture = ExtResource("2_tjysf")
+
+[node name="GoldenJourney" type="Sprite2D" parent="TextureRect"]
+position = Vector2(565, 197)
+scale = Vector2(0.48193362, 0.4032847)
+texture = ExtResource("3_yjuv1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -119.0
+offset_right = 200.0
+offset_bottom = 264.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_0ttjr")
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="GENERAL_LABEL" type="Label" parent="VBoxContainer" groups=["translatable"]]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_iof3a")
+theme_override_font_sizes/font_size = 35
+text = "General"
+
+[node name="general" type="HSlider" parent="VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_b1fqb")
+theme_type_variation = &"55"
+theme_override_constants/center_grabber = 0
+theme_override_constants/grabber_offset = 0
+theme_override_constants/tick_offset = 0
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("1_b1fqb")
+
+[node name="label_background" type="Label" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_iof3a")
+theme_override_font_sizes/font_size = 35
+text = "Fondo"
+
+[node name="background" type="HSlider" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme = SubResource("Theme_b1fqb")
+theme_type_variation = &"55"
+theme_override_constants/center_grabber = 0
+theme_override_constants/grabber_offset = 0
+theme_override_constants/tick_offset = 0
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("1_b1fqb")
+
+[node name="label_efecto" type="Label" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_iof3a")
+theme_override_font_sizes/font_size = 35
+text = "Efecto"
+
+[node name="efecto" type="HSlider" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme = SubResource("Theme_b1fqb")
+theme_type_variation = &"55"
+theme_override_constants/center_grabber = 0
+theme_override_constants/grabber_offset = 0
+theme_override_constants/tick_offset = 0
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("1_b1fqb")
+
+[node name="MENU_EXIT" type="Button" parent="VBoxContainer" groups=["translatable"]]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_iof3a")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_h1he5")
+text = "Atrás"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 16.0
+offset_right = 323.0
+offset_bottom = 69.0
+
+[node name="OPCION" type="OptionButton" parent="HBoxContainer" groups=["translatable"]]
+layout_mode = 2
+
+[node name="LANGUAJE_LABEL" type="Label" parent="HBoxContainer" groups=["translatable"]]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_iof3a")
+theme_override_font_sizes/font_size = 25
+text = "Idioma
+"
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="mouse_entered" from="VBoxContainer/general" to="." method="_on_h_slider_mouse_entered"]
+[connection signal="ready" from="VBoxContainer/general" to="." method="_on_h_slider_ready"]
+[connection signal="value_changed" from="VBoxContainer/general" to="." method="_on_h_slider_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/background" to="." method="_on_background_mouse_entered"]
+[connection signal="value_changed" from="VBoxContainer/background" to="." method="_on_background_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/efecto" to="." method="_on_efecto_mouse_entered"]
+[connection signal="value_changed" from="VBoxContainer/efecto" to="." method="_on_efecto_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/MENU_EXIT" to="." method="_on_atras_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/MENU_EXIT" to="." method="_on_atras_pressed"]
+[connection signal="pressed" from="VBoxContainer/MENU_EXIT" to="." method="_on_button_3_pressed"]
